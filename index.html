@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dota 2 Draft Assistant</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Шапка -->
+        <div class="header">
+            <h1>🏆 Dota 2 Draft</h1>
+            <p>Помощник по драфту и сборкам</p>
+        </div>
+
+        <!-- Главное меню -->
+        <div id="mainMenu">
+            <div class="menu-grid">
+                <div class="menu-item" onclick="showMeta()">
+                    <span class="icon">📊</span>
+                    <span class="label">Мета</span>
+                </div>
+                <div class="menu-item" onclick="showSearch()">
+                    <span class="icon">🔍</span>
+                    <span class="label">Поиск героя</span>
+                </div>
+                <div class="menu-item" onclick="showBuilds()">
+                    <span class="icon">🛠</span>
+                    <span class="label">Сборки</span>
+                </div>
+                <div class="menu-item" onclick="showCounters()">
+                    <span class="icon">⚔️</span>
+                    <span class="label">Контр-пики</span>
+                </div>
+                <div class="menu-item" onclick="showDraft()">
+                    <span class="icon">🎯</span>
+                    <span class="label">Анализ драфта</span>
+                </div>
+                <div class="menu-item" onclick="showPatch()">
+                    <span class="icon">📜</span>
+                    <span class="label">Патчи</span>
+                </div>
+                <div class="menu-item" onclick="showFavorites()">
+                    <span class="icon">⭐</span>
+                    <span class="label">Избранное</span>
+                </div>
+                <div class="menu-item" onclick="showHistory()">
+                    <span class="icon">📋</span>
+                    <span class="label">История</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Страница меты -->
+        <div id="pageMeta" class="page" style="display:none">
+            <button class="back-btn" onclick="goBack()">← Назад</button>
+            <h2>📊 Текущая мета</h2>
+            <div id="metaContent">
+                <div class="loading">Загрузка...</div>
+            </div>
+        </div>
+
+        <!-- Страница поиска -->
+        <div id="pageSearch" class="page" style="display:none">
+            <button class="back-btn" onclick="goBack()">← Назад</button>
+            <h2>🔍 Поиск героя</h2>
+            <input type="text" id="searchInput" placeholder="Введите имя героя..." oninput="searchHero()">
+            <div id="searchResults"></div>
+        </div>
+
+        <!-- Страница сборок -->
+        <div id="pageBuilds" class="page" style="display:none">
+            <button class="back-btn" onclick="goBack()">← Назад</button>
+            <h2>🛠 Сборки</h2>
+            <input type="text" id="buildInput" placeholder="Введите имя героя..." oninput="getBuild()">
+            <div id="buildResults"></div>
+        </div>
+
+        <!-- Страница контр-пиков -->
+        <div id="pageCounters" class="page" style="display:none">
+            <button class="back-btn" onclick="goBack()">← Назад</button>
+            <h2>⚔️ Контр-пики</h2>
+            <input type="text" id="counterInput" placeholder="Введите имя героя..." oninput="getCounters()">
+            <div id="counterResults"></div>
+        </div>
+
+        <!-- Страница драфта -->
+        <div id="pageDraft" class="page" style="display:none">
+            <button class="back-btn" onclick="goBack()">← Назад</button>
+            <h2>🎯 Анализ драфта</h2>
+            <input type="text" id="draftInput" placeholder="Герои через запятую..." oninput="analyzeDraft()">
+            <div id="draftResults"></div>
+        </div>
+
+        <!-- Страница патчей -->
+        <div id="pagePatch" class="page" style="display:none">
+            <button class="back-btn" onclick="goBack()">← Назад</button>
+            <h2>📜 История патчей</h2>
+            <div id="patchContent"></div>
+        </div>
+
+        <!-- Страница избранного -->
+        <div id="pageFavorites" class="page" style="display:none">
+            <button class="back-btn" onclick="goBack()">← Назад</button>
+            <h2>⭐ Избранные герои</h2>
+            <div id="favoritesContent"></div>
+        </div>
+
+        <!-- Страница истории -->
+        <div id="pageHistory" class="page" style="display:none">
+            <button class="back-btn" onclick="goBack()">← Назад</button>
+            <h2>📋 История драфтов</h2>
+            <div id="historyContent"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
